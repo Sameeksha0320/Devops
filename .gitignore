@@ -1,0 +1,38 @@
+# Node
+node_modules/
+**/node_modules/
+
+# Builds
+/dist/
+**/dist/
+/build/
+**/build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.log/
+logs/
+*.log
+
+# Env
+.env
+.env.*
+.env.local
+
+# Coverage & caches
+coverage/
+.vscode/
+.DS_Store
+*.swp
+
+# Framework caches
+.vite/
+.next/
+.svelte-kit/
+
+# Docker
+*.pid
+*.seed

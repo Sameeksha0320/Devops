@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    image: expense-tracker-backend:local
+    container_name: expense-backend
+    environment:
+      - PORT=8080
+      - ALLOW_ORIGIN=*
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+    image: expense-tracker-frontend:local
+    container_name: expense-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      - VITE_API_BASE=http://backend:8080
+    ports:
+      - "3001:80"
